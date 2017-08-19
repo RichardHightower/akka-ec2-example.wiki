@@ -23,18 +23,88 @@ Revision:     941559e020f6c357ebb08d5c67acdb858a3defc2
 
 Groovy:       2.4.11
 Ant:          Apache Ant(TM) version 1.9.6 compiled on June 29 2015
-JVM:          1.8.0_121 (Oracle Corporation 25.121-b13)
+JVM:          1.8.0_144 (Oracle Corporation 25.144-b01)
 OS:           Mac OS X 10.12 x86_64
 
 ```
 
 ### Optional Updates
-You could update scala and grade too
-```
+You could update java, scala and grade too. 
+```sh
 brew install scala
 brew link --overwrite scala
 brew install groovy
 brew link --overwrite groovy
 brew cask install java
+```
+
+## Create gradle project that uses scala plugin 
+Note I changed my bash prompt to show current working dir. 
+
+Now use let's create a new gradle project that uses the [scala plugin](https://docs.gradle.org/current/userguide/build_init_plugin.html#sec:scalalibrary_).
+
+#### Create the working dir and or init git dir. 
+```sh
+~/
+$ cd ~/github/akka-ec2-example/ # or mkdir -p ~/github/akka-ec2-example/ then cd
+~/github/akka-ec2-example
+$ pwd
+/Users/rick/github/akka-ec2-example
+~/github/akka-ec2-example
+```
+
+#### Create userService child project under akka-ec2-example
+```sh
+$ mkdir userService 
+~/github/akka-ec2-example
+$ cd userService/
+~/github/akka-ec2-example/userService
+
+```
+
+#### Run gradle init to create scala lib 
+```sh 
+$ gradle init --type scala-library
+
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+BUILD SUCCESSFUL in 2s
+
+```
+
+It generates some sample Scala files (test and class which you can delete later).  
+
+#### Now run the gradle build 
+```sh
+~/github/akka-ec2-example/userService
+$ ./gradlew build
+Downloading https://services.gradle.org/distributions/gradle-4.1-bin.zip
+................................................................
+...
+Download https://jcenter.bintray.com/org/scala-lang/scala-compiler/2.11.8/scala-compiler-2.11.8.pom
+Download https://jcenter.bintray.com/org/scala-lang/modules/scala-xml_2.11/1.0.4/scala-xml_2.11-1.0.4.pom
+Download https://jcenter.bintray.com/org/scala-lang/scala-compiler/2.11.8/scala-compiler-2.11.8.jar
+Download https://jcenter.bintray.com/org/scala-lang/modules/scala-xml_2.11/1.0.4/scala-xml_2.11-1.0.4.jar
+Download https://jcenter.bintray.com/com/typesafe/zinc/zinc/0.3.15/zinc-0.3.15.pom
+Download https://jcenter.bintray.com/com/typesafe/sbt/compiler-interface/0.13.15/compiler-interface-0.13.15.pom
+...
+
+> Task :compileScala
+Pruning sources from previous analysis, due to incompatible CompileSetup.
+
+Download https://jcenter.bintray.com/org/scalatest/scalatest_2.11/3.0.3/scalatest_2.11-3.0.3.pom
+...
+
+> Task :compileTestScala
+Pruning sources from previous analysis, due to incompatible CompileSetup.
+
+Download https://jcenter.bintray.com/org/scala-lang/modules/scala-xml_2.11/1.0.6/scala-xml_2.11-1.0.6.pom
+Download https://jcenter.bintray.com/org/scala-lang/modules/scala-xml_2.11/1.0.6/scala-xml_2.11-1.0.6.jar
+
+BUILD SUCCESSFUL in 47s
+4 actionable tasks: 4 executed
+~/github/akka-ec2-example/userService
+
 ```
 
