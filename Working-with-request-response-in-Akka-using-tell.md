@@ -50,4 +50,52 @@ class UserAliasActor extends Actor {
 The maps `userIdToResponseMap` and `userAliasMap` are placeholders for our UserTagService and the ability to create aliases. Notice that `receive` uses `sender` in the `case UserId`. The `case UserId` uses the map `userIdToResponseMap` to look up the test responses (which at this point is just one response).
 
  
+To send a request message and get a response we will either use `ask` or `tell`. 
+Here is an example of using `tell` from a test. 
 
+### Updated test that uses actorRef.tell
+```scala
+package com.rick.user
+
+import akka.actor.{ActorRef, ActorSystem}
+import akka.testkit.{TestKit, TestProbe}
+import org.scalatest.{BeforeAndAfterAll, FlatSpecLike, Matchers}
+
+import scala.concurrent.duration._
+import scala.language.postfixOps
+
+
+class UserAliasActorSpec(_system: ActorSystem)
+  extends TestKit(_system)
+    with Matchers
+    with FlatSpecLike
+    with BeforeAndAfterAll {
+
+
+  def this() = this(ActorSystem("UserService"))
+
+  override def afterAll: Unit = {
+    shutdown(system)
+  }
+
+  "A User Service" should """respond with an
+    empty set of tags and alias 'ABC' for user id '1234'""" in {
+
+    val testProbe = TestProbe() //mocks an actor
+    val responseActor = testProbe.ref //response actor
+    val userAliasActorRef: ActorRef = UserAliasActor(system)
+
+    // Pass the UserId 1234 and expect UserResponse ("ABC", empty)
+    userAliasActorRef.tell(UserId("1234"), responseActor)
+
+    // Expects an async response in 500 millis.
+    testProbe.expectMsg(500 millis, UserResponse("ABC", Seq.empty[String]))
+
+  }
+
+
+}
+```
+
+The `TestProbe` is used to create mock actor refs. 
+The call to `tell` (`userAliasActorRef.tell(UserId("1234"), responseActor)`) passes the actor created by `testProbe`. You use `testProbe.expectMsg...` to expect results in a certain amount of time. 
