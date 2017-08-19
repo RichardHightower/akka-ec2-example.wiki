@@ -116,6 +116,8 @@ At this point, if you are using IDEA, you should be able to import this project 
 ## References 
 * [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
 * [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
+* [Akka Training](http://cloudurable.com/akka-training/index.html)
+* [Akka Getting Started](http://doc.akka.io/docs/akka/current/scala/guide/index.html)
 
 
 
