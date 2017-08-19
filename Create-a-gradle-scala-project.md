@@ -28,7 +28,7 @@ OS:           Mac OS X 10.12 x86_64
 
 ```
 
-### Optional 
+### Optional Updates
 You could update scala and grade too
 ```
 brew install scala
