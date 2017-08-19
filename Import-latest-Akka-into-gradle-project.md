@@ -159,6 +159,9 @@ BUILD SUCCESSFUL in 1s
 
 ```
 
+#### Source code
+You can find the source code for the last two steps in [this branch](https://github.com/RichardHightower/akka-ec2-example/tree/first-step-gradle-setup-akka-import). 
+
 ## References 
 * For Gradle `apply plugin: 'scala'` see [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
 * To see what Scala sample files were created see [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
