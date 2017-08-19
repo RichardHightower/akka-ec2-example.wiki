@@ -107,6 +107,8 @@ class UserAliasActor extends Actor {
 
 ```
 
+Notice `UserAliasActor` handles two messages (`UserId`, and `UserAlias`) in the `receive` using the default matcher. It uses pattern matching against the case classes (see [Pattern matching: Matching on case classes](http://docs.scala-lang.org/tour/pattern-matching.html)).
+
 The test defined in `UserAliasActorSpec` does not do much yet. This was more about importing the correct libs. 
 
 #### UserAliasActorSpec
