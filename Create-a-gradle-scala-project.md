@@ -108,3 +108,14 @@ BUILD SUCCESSFUL in 47s
 
 ```
 
+
+At this point, if you are using IDEA, you should be able to import this project into IDEA and run the `LibrarySuite` test. 
+
+
+
+## References 
+* [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
+* [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
+
+
+
