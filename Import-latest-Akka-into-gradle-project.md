@@ -62,3 +62,94 @@ $ tree
 
 ```
 
+The Model.scala class defines the Scala case classes that are the messages. 
+
+#### Model.scala
+
+```scala
+package com.rick.user
+
+case class UserId(userId: String)
+
+case class UserAlias(userAlias: String)
+
+case class Tags(tags: Seq[String])
+
+case class UserResponse(userAlias: String, tags: Seq[String])
+```
+
+The actor is defined in `UserAliasActor` as follows:
+
+
+#### UserAliasActor.scala 
+```scala
+
+package com.rick.user
+
+import akka.actor.{Actor, ActorRef, ActorSystem, Props}
+
+object UserAliasActor {
+  def apply(system: ActorSystem): ActorRef = {
+    system.actorOf(props())
+  }
+
+  def props(): Props = Props[UserAliasActor]
+}
+
+class UserAliasActor extends Actor {
+  def receive = {
+    case UserId(userId) =>
+      println(s"$userId")
+    case UserAlias(userAlias) =>
+      println(s"$userAlias")
+  }
+}
+
+```
+
+The test defined in `UserAliasActorSpec` does not do much yet. This was more about importing the correct libs. 
+
+#### UserAliasActorSpec
+```scala
+package com.rick.user
+
+import akka.actor.{ActorRef, ActorSystem}
+import akka.testkit.TestKit
+import org.scalatest.{BeforeAndAfterAll, FlatSpecLike, Matchers}
+
+
+class UserAliasActorSpec(_system: ActorSystem)
+  extends TestKit(_system)
+    with Matchers
+    with FlatSpecLike
+    with BeforeAndAfterAll {
+
+
+  def this() = this(ActorSystem("UserService"))
+
+  override def afterAll: Unit = {
+    shutdown(system)
+  }
+
+  "A User Service" should "be able to handle messages" in {
+
+    val userAliasActorRef: ActorRef = UserAliasActor(system)
+    userAliasActorRef ! UserAlias("12345")
+    userAliasActorRef ! UserId("12345")
+  }
+
+
+}
+```
+
+Now we have imported Akka and set up Scala to 2.12. We should be able to run our test. 
+In the next step, we will make our test more like a test. 
+
+## References 
+* For Gradle `apply plugin: 'scala'` see [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
+* To see what Scala sample files were created see [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
+* [Akka Training](http://cloudurable.com/akka-training/index.html)
+* For an introduction to Akka see [Akka Getting Started](http://doc.akka.io/docs/akka/current/scala/guide/index.html)
+
+
+
