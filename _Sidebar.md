@@ -1,0 +1,1 @@
+* [Create a gradle scala project](https://github.com/RichardHightower/akka-ec2-example/wiki/Create-a-gradle-scala-project)
