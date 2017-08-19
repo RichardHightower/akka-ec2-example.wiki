@@ -145,6 +145,18 @@ class UserAliasActorSpec(_system: ActorSystem)
 Now we have imported Akka and set up Scala to 2.12. We should be able to run our test. 
 In the next step, we will make our test more like a test. 
 
+Try running your test from the IDE (right click, select Run). 
+Try buildging the project from the command line. 
+
+#### Build project
+```sh
+$ gradle build
+
+BUILD SUCCESSFUL in 1s
+4 actionable tasks: 4 up-to-date
+
+```
+
 ## References 
 * For Gradle `apply plugin: 'scala'` see [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
 * To see what Scala sample files were created see [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
