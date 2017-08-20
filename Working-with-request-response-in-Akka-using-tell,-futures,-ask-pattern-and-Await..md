@@ -159,6 +159,7 @@ This actually makes our test a bit cleaner than using the `TestProbe`.
 Notice that we use the ask pattern `val future = userAliasActorRef ? UserAlias("ABC")` which begets a `Future`.
 Then we use the `Future` to create a result (`UserResponse`) by using the `Await.result(future)`. Once we do that we can use the [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers) to write nice tests like `result.tags should be('empty)` and `result.userAlias should equal("ABC")`.
 
+#### References 
 * Previous tutorial [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project).
 * [Tell method description in Akka Getting Started Guide] (http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html)
 * [Akka ActorRef docs on tell](http://doc.akka.io/api/akka/current/akka/actor/ActorRef.html)
