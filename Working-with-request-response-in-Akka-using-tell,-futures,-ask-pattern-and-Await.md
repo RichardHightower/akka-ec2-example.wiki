@@ -1,3 +1,6 @@
+[Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
+______
+
 This picks up where [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project) left off. 
 
 The tell method is described well in the Akka getting started guide [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html).
