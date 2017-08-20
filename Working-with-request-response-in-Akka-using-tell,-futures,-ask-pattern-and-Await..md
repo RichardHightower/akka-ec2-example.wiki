@@ -307,7 +307,7 @@ case class UserResponse(userAlias: String, tags: Seq[String])
 ```
 
 ## Source Code
-The source code for this step is 
+The source code for this step is [here](https://github.com/RichardHightower/akka-ec2-example/tree/second-step-request-response-actor-tell-testprobe-ask-future-await).
 
 #### References 
 * Previous tutorial [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project).
