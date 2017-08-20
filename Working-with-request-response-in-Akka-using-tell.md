@@ -99,3 +99,59 @@ class UserAliasActorSpec(_system: ActorSystem)
 
 The `TestProbe` is used to create mock actor refs. 
 The call to `tell` (`userAliasActorRef.tell(UserId("1234"), responseActor)`) passes the actor created by `testProbe`. You use `testProbe.expectMsg...` to expect results in a certain amount of time. 
+
+## Using Await, Future, and the ask pattern. 
+
+To send a message you use '!'. To send a message and get a response, you use '?'. 
+This is called the ***ask pattern*** (see [ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result) and [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) in the Akka getting started guide. 
+
+To enable the ask pattern we will need to import some packages as follows:
+
+### Updated UserAliasActorSpec test that uses ask pattern, Future, Await, etc.
+```scala
+import akka.actor.{ActorRef, ActorSystem}
+
+//Import ask pattern
+import akka.pattern.ask
+import akka.testkit.{TestKit, TestProbe}
+//Timeout needed for ask pattern
+import akka.util.Timeout
+
+//Import scala test see http://www.scalatest.org/user_guide/using_matchers
+import org.scalatest._
+
+import scala.concurrent.duration._
+
+//Import Future and Await
+import scala.concurrent.{Await, Future}
+
+//Enable Scala postfix operations 
+import scala.language.postfixOps
+```
+
+This actually makes our test a bit cleaner than using the `TestProbe`.
+
+#### UserAliasActorSpec using await pattern 
+```scala 
+
+  "A User Service" should
+    """respond with an
+    empty set of tags and alias 'ABC' for user alias 'ABC'""" in {
+
+    val userAliasActorRef: ActorRef = UserAliasActor(system)
+
+    // Pass the UserAlias ABC and expect UserResponse ("ABC", empty)
+
+    //Use ask pattern
+    val future = userAliasActorRef ? UserAlias("ABC")
+    //Convert Future[Any] to Future[UserResponse]
+    val responseFuture: Future[UserResponse] = future.mapTo[UserResponse]
+
+    // Expects an async response in 500 millis of UserResponse ("ABC", empty)
+    val result = Await.result(responseFuture, 500 millis)
+    result.tags should be('empty)
+    result.userAlias should equal("ABC")
+
+  }
+
+```
