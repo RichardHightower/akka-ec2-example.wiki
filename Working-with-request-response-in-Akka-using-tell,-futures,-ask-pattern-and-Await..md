@@ -5,7 +5,7 @@ The tell method is described well in the Akka getting started guide [here](http:
 The tell method of `ActorRef` allows you to implement a request/response sort of pattern. 
 The tell method "Sends the specified message to this ActorRef, i.e. fire-and-forget semantics, including the sender reference if possible." ([akka docs on tell](http://doc.akka.io/api/akka/current/akka/actor/ActorRef.html)).
 
-Actors have a sender. 
+Actors have a `sender`. A `sender` is a reference sender Actor of the last received message. It is who sent the message. It allows an `Actor` to respond. We will use it in `UserAliasActor` to send a `response`. 
 
 #### Modify UserAliasActor to use sender to send message.
 ```scala
@@ -47,7 +47,7 @@ class UserAliasActor extends Actor {
 
 ```
 
-The maps `userIdToResponseMap` and `userAliasMap` are placeholders for our UserTagService and the ability to create aliases. Notice that `receive` uses `sender` in the `case UserId`. The `case UserId` uses the map `userIdToResponseMap` to look up the test responses (which at this point is just one response).
+The maps `userIdToResponseMap` and `userAliasMap` are placeholders for our `UserTagService` and the ability to create aliases. Notice that `receive` uses `sender` in the `case UserId`. The `case UserId` uses the map `userIdToResponseMap` to look up the test responses (which at this point is just one response).
 
  
 To send a request message and get a response we will either use `ask` or `tell`. 
@@ -157,5 +157,14 @@ This actually makes our test a bit cleaner than using the `TestProbe`.
 ```
 
 Notice that we use the ask pattern `val future = userAliasActorRef ? UserAlias("ABC")` which begets a `Future`.
-Then we use the `Future` to create a result (`UserResponse`) by using the `Await.result(future)`. Once we do that we can use the [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers) to write nice tests. 
+Then we use the `Future` to create a result (`UserResponse`) by using the `Await.result(future)`. Once we do that we can use the [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers) to write nice tests like `result.tags should be('empty)` and `result.userAlias should equal("ABC")`.
+
+* Previous tutorial [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project).
+* [Tell method description in Akka Getting Started Guide] (http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html)
+* [Akka ActorRef docs on tell](http://doc.akka.io/api/akka/current/akka/actor/ActorRef.html)
+* [Ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result)
+* [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) are covered the Akka getting started guide). 
+* [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers)
+
+ 
  
