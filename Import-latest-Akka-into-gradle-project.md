@@ -1,3 +1,6 @@
+[Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
+______
+
 This picks up where [creating a gradle scala project](https://github.com/RichardHightower/akka-ec2-example/wiki/Create-a-gradle-scala-project) left off. 
 
 If you are new to Akka, you should spend a few hours and go through the [Akka Getting Started Guide](http://doc.akka.io/docs/akka/current/scala/guide/index.html).
