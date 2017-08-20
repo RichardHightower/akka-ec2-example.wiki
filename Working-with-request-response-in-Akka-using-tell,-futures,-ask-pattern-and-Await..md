@@ -159,7 +159,9 @@ This actually makes our test a bit cleaner than using the `TestProbe`.
 Notice that we use the ask pattern `val future = userAliasActorRef ? UserAlias("ABC")` which begets a `Future`.
 Then we use the `Future` to create a result (`UserResponse`) by using the `Await.result(future)`. Once we do that we can use the [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers) to write nice tests like `result.tags should be('empty)` and `result.userAlias should equal("ABC")`.
 
-### Run the build 
+After you are done making the changes. Be sure to run the build. 
+
+#### Run the build 
 ```sh
 $ gradle build
 
@@ -169,7 +171,7 @@ BUILD SUCCESSFUL in 10s
 
 ```
 
-#### Complete code listings
+## Complete code listings
 
 #### UserAliasActor.scala
 ```scala
@@ -303,6 +305,9 @@ case class UserResponse(userAlias: String, tags: Seq[String])
 
 
 ```
+
+## Source Code
+The source code for this step is 
 
 #### References 
 * Previous tutorial [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project).
