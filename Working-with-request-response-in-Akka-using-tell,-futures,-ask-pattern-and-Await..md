@@ -103,7 +103,7 @@ The call to `tell` (`userAliasActorRef.tell(UserId("1234"), responseActor)`) pas
 ## Using Await, Future, and the ask pattern. 
 
 To send a message you use '!'. To send a message and get a response, you use '?'. 
-This is called the ***ask pattern*** (see [ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result) and [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) in the Akka getting started guide. 
+This is called the ***ask pattern*** (see [ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result) and [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) in the Akka getting started guide). 
 
 To enable the ask pattern we will need to import some packages as follows:
 
@@ -155,3 +155,7 @@ This actually makes our test a bit cleaner than using the `TestProbe`.
   }
 
 ```
+
+Notice that we use the ask pattern `val future = userAliasActorRef ? UserAlias("ABC")` which begets a `Future`.
+Then we use the `Future` to create a result (`UserResponse`) by using the `Await.result(future)`. Once we do that we can use the [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers) to write nice tests. 
+ 
