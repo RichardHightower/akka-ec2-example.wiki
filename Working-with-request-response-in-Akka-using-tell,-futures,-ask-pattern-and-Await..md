@@ -161,7 +161,7 @@ Then we use the `Future` to create a result (`UserResponse`) by using the `Await
 
 #### References 
 * Previous tutorial [Setting up Akka and Scala with Gradle](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project).
-* [Tell method description in Akka Getting Started Guide] (http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html)
+* [Tell method description in Akka Getting Started Guide](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html)
 * [Akka ActorRef docs on tell](http://doc.akka.io/api/akka/current/akka/actor/ActorRef.html)
 * [Ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result)
 * [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) are covered the Akka getting started guide). 
