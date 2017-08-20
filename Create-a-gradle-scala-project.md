@@ -1,3 +1,6 @@
+[Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
+______
+
 We found this guide on the Gradle documentation page: [Building Scala libs in Gradle](https://guides.gradle.org/building-scala-libraries/).
 
 Before I get started. I want to make sure I have a recent copy of Gradle so what we are doing matches the documentation. 
