@@ -260,7 +260,8 @@ http://localhost:8080/atags
 {"userAlias":"ABC","tags":[]}
 ```
 
-
+## Source
+The source code is in this branch [Source code](https://github.com/RichardHightower/akka-ec2-example/tree/akka-http).
 
 ## References 
 * [Spray JSON support](http://doc.akka.io/docs/akka-http/current/scala/http/common/json-support.html#akka-http-spray-json)
@@ -268,3 +269,4 @@ http://localhost:8080/atags
 * [Akka Training](http://cloudurable.com/akka-training/index.html)
 * [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/)
 * [Akka HTTP DSL Test](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/testkit.html)
+* [Akka HTTP example source code](https://github.com/RichardHightower/akka-ec2-example/tree/akka-http)
