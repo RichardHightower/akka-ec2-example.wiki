@@ -3,6 +3,8 @@ ______
 
 This tutorial picks up where the last one left off on [Akka request/response](https://github.com/RichardHightower/akka-ec2-example/wiki/Working-with-request-response-in-Akka-using-tell,-futures,-ask-pattern-and-Await).
 
+You will set up Akka HTTP and routes to async call the Actor we defined in the last tutorial. 
+
 The first step is to import the right libs into our gradle project as follows:
 
 #### build.gradle 
