@@ -38,5 +38,15 @@ dependencies {
 }
 ```
 
-We defined a `akkaHttpVersion` property and then added these libs : `akka-http`, `akka-stream`, `akka-http-spray-json`, `akka-http-testkit`.
+We defined a `akkaHttpVersion` property and then added these libs : `akka-http`, `akka-stream`, `akka-http-spray-json`, `akka-http-testkit` as follows:
  
+#### build.gradle 
+```java
+//Added akka http
+compile "com.typesafe.akka:akka-http_$scalaVersion:$akkaHttpVersion"
+compile "com.typesafe.akka:akka-stream_$scalaVersion:$akkaVersion"
+//JSON akka http support
+compile "com.typesafe.akka:akka-http-spray-json_$scalaVersion:$akkaHttpVersion"
+//Akka HTTP testing support
+testCompile "com.typesafe.akka:akka-http-testkit_$scalaVersion:$akkaHttpVersion"
+```
