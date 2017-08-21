@@ -265,5 +265,6 @@ http://localhost:8080/atags
 ## References 
 * [Spray JSON support](http://doc.akka.io/docs/akka-http/current/scala/http/common/json-support.html#akka-http-spray-json)
 * [Akka HTTP](http://doc.akka.io/docs/akka-http/current/scala/http/index.html)
+* [Akka Training](http://cloudurable.com/akka-training/index.html)
 * [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/)
 * [Akka HTTP DSL Test](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/testkit.html)
