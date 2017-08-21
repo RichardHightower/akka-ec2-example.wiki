@@ -91,6 +91,8 @@ Then you use the [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala
     }
   }
 ```
+We use the ***ask*** pattern to async call the `userAliasActor` and then send the `UserResponse`. 
+
 
 ## References 
 * [Spray JSON support](http://doc.akka.io/docs/akka-http/current/scala/http/common/json-support.html#akka-http-spray-json)
