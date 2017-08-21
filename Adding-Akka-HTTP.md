@@ -50,3 +50,48 @@ compile "com.typesafe.akka:akka-http-spray-json_$scalaVersion:$akkaHttpVersion"
 //Akka HTTP testing support
 testCompile "com.typesafe.akka:akka-http-testkit_$scalaVersion:$akkaHttpVersion"
 ```
+
+Use [Spray JSON](http://doc.akka.io/docs/akka-http/current/scala/http/common/json-support.html#akka-http-spray-json) to add JSON encoding and decoding as follows:
+
+#### Model.scala 
+```scala
+import akka.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
+import spray.json._
+
+trait JsonSupport extends SprayJsonSupport with DefaultJsonProtocol {
+  implicit val userIdFormat = jsonFormat1(UserId)
+  implicit val userAliasFormat = jsonFormat1(UserAlias)
+  implicit val userResponseFormat = jsonFormat2(UserResponse)
+}
+```
+
+Then you use the [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/) to define routes to call the actor `UserAliasActor` we defined earlier. 
+
+#### RestServer.scala - define a route 
+```
+  val userAliasActorRef: ActorRef = UserAliasActor(system)
+
+  val route = path("tags") {
+    post {
+      entity(as[UserId]) { userId =>
+        val future = (userAliasActorRef ? userId).mapTo[UserResponse]
+        onSuccess(future) { response: UserResponse =>
+          complete(response)
+        }
+      }
+    }
+  } ~ path("atags") {
+    post {
+      entity(as[UserAlias]) { userAlias =>
+        val future = (userAliasActorRef ? userAlias).mapTo[UserResponse]
+        onSuccess(future) { response: UserResponse =>
+          complete(response)
+        }
+      }
+    }
+  }
+```
+
+## References 
+* [Spray JSON support](http://doc.akka.io/docs/akka-http/current/scala/http/common/json-support.html#akka-http-spray-json)
+* [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/)
