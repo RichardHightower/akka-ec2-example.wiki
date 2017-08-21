@@ -2,3 +2,4 @@
 1. [Create a gradle scala project](https://github.com/RichardHightower/akka-ec2-example/wiki/Create-a-gradle-scala-project)
 1. [Import Akka libs and create a basic Actor and test](https://github.com/RichardHightower/akka-ec2-example/wiki/Import-latest-Akka-into-gradle-project)
 1. [Actor request response using tell, test probe, ask, futures and await](https://github.com/RichardHightower/akka-ec2-example/wiki/Working-with-request-response-in-Akka-using-tell,-futures,-ask-pattern-and-Await)
+1. [Calling our Actor from Akka HTTP](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-HTTP)
