@@ -361,7 +361,8 @@ Other than using `system.actorSelection` the code is virtually unchanged.
 
 ### Testing it all
 
-To test it you will need to run `RunServer.scala` (akka-ec2-example/userAliasService/src/main/scala/com/rick/user/RunServer.scala) from the `userAliasService` project from the IDE and you will need to run `RestServer.scala` from the  `userService` (akka-ec2-example/userService/src/main/scala/com/rick/user/RestServer.scala). Then make some curl calls as follows. 
+To test it you will need to run `RunServer.scala` (akka-ec2-example/userAliasService/src/main/scala/com/rick/user/RunServer.scala) from the `userAliasService` project from the IDE and you will need to run `RestServer.scala` from the  `userService` 
+(akka-ec2-example/userService/src/main/scala/com/rick/user/RestServer.scala). Then make some curl calls as follows:
 
 
 #### Send userId
