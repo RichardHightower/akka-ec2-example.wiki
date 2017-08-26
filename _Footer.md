@@ -16,3 +16,6 @@ This is a tutorial series about setting up Akka with gradle, docker-compose, ter
 * [Akka HTTP example source code](https://github.com/RichardHightower/akka-ec2-example/tree/akka-http)
 * [Akka Remoting](http://doc.akka.io/docs/akka/snapshot/scala/remoting.html)
 * [Gradle multi-project builds](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html)
+* [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
+* [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
+* [Akka Getting Started](http://doc.akka.io/docs/akka/current/scala/guide/index.html)
