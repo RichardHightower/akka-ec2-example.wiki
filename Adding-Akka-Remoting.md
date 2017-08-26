@@ -1,4 +1,9 @@
+We are going to use ***Akka Remoting***. We will make the `UserAliasActor` remote. 
+
+
 Before we get too much further, let's break this project into 4 projects.
+
+## Breaking the project up into four projects
 
 We want the following projects:
 
@@ -61,7 +66,8 @@ dependencies {
 }
 ```
 
-At this point, you should be able to right click RestServer.scala and run it from the IDE.
+At this point, you should be able to right click `RestServer.scala` and run it from the IDE (IDEA).
+Be sure to hit the refresh all gradle projects button in IDEA. 
 
 
 We can run this test from the IDE or we can start the server and run this. 
@@ -111,6 +117,33 @@ dependencies {
 }
 ```
 
+
+At this point, you should be able to right click `RestServer.scala` and run it from the IDE (IDEA).
+Be sure to hit the refresh all gradle projects button in IDEA. Notice that `userService` depends on `userModel` and `userAliasService`. Also, notice that `userAliasService` depends on `userModel`. 
+
+
+We can run this test from the IDE or we can start the server and run this. 
+
+#### Send userId
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userId":"1234"}' \
+http://localhost:8080/tags
+```
+#### Send userAlias
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userAlias":"ABC"}' \
+http://localhost:8080/atags
+```
+#### Output
+```javascript
+{"userAlias":"ABC","tags":[]}
+```
+
+## Using Akka remoting
+
+At this point, we have four projects. We have a parent project and three children: `userModel`, `userAliasService` and `userService`. The `userAliasService` is being used as a lib. We want `userAliasService` to be a standalone project that runs in another process that we can attach to remotely.
+
+ 
 
 
 
