@@ -1,0 +1,64 @@
+Before we get too much further, let's break this project into 4 projects.
+
+We want the following projects:
+
+1. userAliasService - Akka Remote Actor
+1. userModel - Common data model (could also be called userAliasService model at this point)
+1. userService - The project we started with that uses Akka HTTP
+1. A gradle parent project 
+
+
+In the project root `~/github/akka-ec2-example` add the following directories, projects.
+#### Breaking the project up 
+```sh
+$ mkdir userAliasService
+$ cp userService/build.gradle userAliasService/
+$ mkdir userModel 
+$ cp userService/build.gradle userModel/
+$ touch build.gradle 
+$ touch settings.gradle
+```
+
+Edit `~/github/akka-ec2-example/settings.gradle`
+#### settings.gradle -- Edit the file and add this
+```sh
+include 'userAliasService'
+include 'userModel'
+include 'userService'
+```
+
+At this point, you should be able to use gradle from the parent project. 
+
+#### test gradle project
+```sh
+$ gradle clean 
+
+BUILD SUCCESSFUL in 1s
+3 actionable tasks: 1 executed, 2 up-to-date
+```
+
+Notice that three tasks ran on three projects. Your parent project should be importable to your IDE (I use IDEA). 
+
+In the `userService` project move the `JsonSupport` trait out of `com/rick/user/Model.scala` and put it into `com/rick/user/RestServer.scala`.
+
+Now move the model into the `userModel` project. 
+
+#### Move Model.scala to userModel project
+```
+$ mv userService/src/main/scala/com/rick/user/Model.scala \
+> userModel/src/main/scala/com/rick/user/Model.scala
+```
+
+Edit `userService/build.gradle` and add the following dependency to the userModel project.
+
+#### userService/build.gradle - Update userService gradle build to depend on userModel
+```java
+dependencies {
+
+    compile project(':userModel')
+    ...
+}
+```
+
+
+
