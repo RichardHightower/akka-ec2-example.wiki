@@ -1,4 +1,8 @@
-We are going to use ***Akka Remoting***. We will make the `UserAliasActor` remote. 
+This tutorial picks up where the last one left off. In the last step we added [Akka HTTP to our project](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-HTTP). 
+
+Now, we are going to use ***Akka Remoting***. We will make the `UserAliasActor` a remote actor.
+This will mean splitting the project up into three projects and having a parent gradle project. 
+This also means importing the subprojects where needed and importing the Akka Remoting lib into our projects where needed.  
 
 
 Before we get too much further, let's break this project into 4 projects.
