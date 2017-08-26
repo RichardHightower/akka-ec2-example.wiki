@@ -19,3 +19,9 @@ This is a tutorial series about setting up Akka with gradle, docker-compose, ter
 * [Scala Gradle Plugin](https://docs.gradle.org/current/userguide/scala_plugin.html)
 * [Gradle Scala Init Process](https://guides.gradle.org/building-scala-libraries/)
 * [Akka Getting Started](http://doc.akka.io/docs/akka/current/scala/guide/index.html)
+* [Tell method description in Akka Getting Started Guide](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_5.html) and [here](http://doc.akka.io/docs/akka/current/scala/guide/tutorial_3.html)
+* [Akka ActorRef docs on tell](http://doc.akka.io/api/akka/current/akka/actor/ActorRef.html)
+* [Ask pattern example](https://alvinalexander.com/scala/scala-akka-actors-ask-examples-future-await-timeout-result)
+* [Akka Futures](http://doc.akka.io/docs/akka/current/scala/futures.html) are covered the Akka getting started guide). 
+* [Scala Test DSL](http://www.scalatest.org/user_guide/using_matchers)
+
