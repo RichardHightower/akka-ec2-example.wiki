@@ -391,7 +391,10 @@ http://localhost:8080/atags
 You can find the source code for adding Akka remoting here: [Github branch that has the changes](https://github.com/RichardHightower/akka-ec2-example/tree/third-step-adding-akka-remote). You can see the [PR here](https://github.com/RichardHightower/akka-ec2-example/pull/1).
 
  
-
+## References 
+* [Akka Training](http://cloudurable.com/akka-training/index.html)
+* [Akka Remoting](http://doc.akka.io/docs/akka/snapshot/scala/remoting.html)
+* [Gradle multi-project builds](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html)
 
 
 
