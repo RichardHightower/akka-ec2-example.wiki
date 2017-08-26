@@ -7,9 +7,9 @@ Before we get too much further, let's break this project into 4 projects.
 
 We want the following projects:
 
-1. userAliasService - Akka Remote Actor
-1. userModel - Common data model (could also be called userAliasService model at this point)
-1. userService - The project we started with that uses Akka HTTP
+1. ***userAliasService*** - Akka Remote Actor
+1. ***userModel*** - Common data model (could also be called userAliasService model at this point)
+1. ***userService*** - The project we started with that uses Akka HTTP
 1. A gradle parent project 
 
 
@@ -359,7 +359,25 @@ object RestServer extends JsonSupport  with App {
 Other than using `system.actorSelection` the code is virtually unchanged. 
 
 
+### Testing it all
 
+To test it you will need to run `RunServer.scala` (akka-ec2-example/userAliasService/src/main/scala/com/rick/user/RunServer.scala) from the `userAliasService` project from the IDE and you will need to run `RestServer.scala` from the  `userService` (akka-ec2-example/userService/src/main/scala/com/rick/user/RestServer.scala). Then make some curl calls as follows. 
+
+
+#### Send userId
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userId":"1234"}' \
+http://localhost:8080/tags
+```
+#### Send userAlias
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userAlias":"ABC"}' \
+http://localhost:8080/atags
+```
+#### Output
+```javascript
+{"userAlias":"ABC","tags":[]}
+```
 
 
 
