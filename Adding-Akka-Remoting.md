@@ -44,7 +44,8 @@ In the `userService` project move the `JsonSupport` trait out of `com/rick/user/
 Now move the model into the `userModel` project. 
 
 #### Move Model.scala to userModel project
-```
+```sh
+$ mkdir -p userModel/src/main/scala/com/rick/user/
 $ mv userService/src/main/scala/com/rick/user/Model.scala \
 > userModel/src/main/scala/com/rick/user/Model.scala
 ```
@@ -59,6 +60,58 @@ dependencies {
     ...
 }
 ```
+
+At this point, you should be able to right click RestServer.scala and run it from the IDE.
+
+
+We can run this test from the IDE or we can start the server and run this. 
+
+#### Send userId
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userId":"1234"}' \
+http://localhost:8080/tags
+```
+#### Send userAlias
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userAlias":"ABC"}' \
+http://localhost:8080/atags
+```
+#### Output
+```javascript
+{"userAlias":"ABC","tags":[]}
+```
+
+Next up let's move the Actor to the `userAliasServer` project. 
+
+#### Move UserAliasActor.scala to userService project
+```sh
+$ mkdir -p userAliasService/src/main/scala/com/rick/user/
+$ mv userService/src/main/scala/com/rick/user/UserAliasActor.scala \
+ userAliasService/src/main/scala/com/rick/user/UserAliasActor.scala
+```
+
+Now update the projects to point model and user service. 
+
+#### userService/build.gradle - Update userService gradle build to depend on userAliasService
+```java
+dependencies {
+
+    compile project(':userModel')
+    compile project(':userAliasService')
+    ...
+}
+```
+
+#### userAliasService/build.gradle - Update userAliasService gradle build to depend on userModel
+```java
+dependencies {
+
+    compile project(':userModel')
+    ...
+}
+```
+
+
 
 
 
