@@ -380,7 +380,8 @@ http://localhost:8080/atags
 ```
 
 
-
+## Source code. 
+You can find the source code for adding Akka remoting here: [Github branch that has the changes](https://github.com/RichardHightower/akka-ec2-example/tree/third-step-adding-akka-remote). You can see the [PR here](https://github.com/RichardHightower/akka-ec2-example/pull/1).
 
  
 
