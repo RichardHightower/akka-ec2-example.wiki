@@ -14,3 +14,5 @@ This is a tutorial series about setting up Akka with gradle, docker-compose, ter
 * [Akka HTTP DSL](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/)
 * [Akka HTTP DSL Test](http://doc.akka.io/docs/akka-http/current/scala/http/routing-dsl/testkit.html)
 * [Akka HTTP example source code](https://github.com/RichardHightower/akka-ec2-example/tree/akka-http)
+* [Akka Remoting](http://doc.akka.io/docs/akka/snapshot/scala/remoting.html)
+* [Gradle multi-project builds](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html)
