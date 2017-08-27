@@ -416,10 +416,15 @@ installDist {
 ...
 ```
 
+This should help with building AMIs and Docker images. 
+
 
 
 
 ## Source code for this tutorial
+
+We sync up the [code with git](https://gist.github.com/RichardHightower/512e29d72bd69a7ff43289dbff0a4c2b).
+The code is here in this [branch](https://github.com/RichardHightower/akka-ec2-example/tree/fourth-adding-gradle-application-plugin). You can see the [PR here](https://github.com/RichardHightower/akka-ec2-example/pull/3). 
 
 
 ## References
