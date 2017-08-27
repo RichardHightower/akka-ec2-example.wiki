@@ -6,4 +6,4 @@ This is a tutorial series about setting up Akka with gradle, docker-compose, ter
 1. [Actor request response using tell, test probe, ask, futures and await](https://github.com/RichardHightower/akka-ec2-example/wiki/Working-with-request-response-in-Akka-using-tell,-futures,-ask-pattern-and-Await)
 1. [Calling our Actor from Akka HTTP](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-HTTP)
 1. [Adding Akka Remoting](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-Remoting)
-1. [Adding gradle application](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices)
+1. [Adding gradle application plugin](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices)
