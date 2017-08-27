@@ -1,3 +1,8 @@
+[Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
+______
+
+As we prepare to use docker-compose, and terraform, we first need to be able to package our two microservices as standalone applications. We need an application distribution and some start up scripts. 
+
 ## Goals and what we have done so far
 The goal of the tutorial was to set up some Akka microservices in AWS. The real emphasis is on 
 Let's review what we have done so far. First, we set up a [gradle project for Scala](https://github.com/RichardHightower/akka-ec2-example/wiki/Create-a-gradle-scala-project). We made sure we had a recent version of Scala, gradle and the JDK installed. We used gradle init to create the project. We compiled it.
@@ -222,4 +227,9 @@ http://localhost:8080/atags
 ```javascript
 {"userAlias":"ABC","tags":[]}`
 ```
+
+## References
+*[akka onsite training](http://cloudurable.com/akka-training/index.html)
+*[gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
+*[gradle distribution plugin](https://docs.gradle.org/current/userguide/distribution_plugin.html)
 
