@@ -100,3 +100,101 @@ BUILD SUCCESSFUL in 1s
 
 ```
 
+We can now do the following with our project.
+
+* run - Runs this project as a JVM application
+* assembleDist - Assembles the main distributions
+* distTar - Bundles the project as a distribution.
+* distZip - Bundles the project as a distribution.
+* installDist - Installs the project as a distribution as-is.
+
+In short, we can create an application distribution. And, we can also run the application right from gradle. Up to this point, we have been running the two applications right from the IDE.
+
+Let's run our application as follows:
+
+```sh
+~/github/akka-ec2-example/userAliasService
+
+$ gradle run
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Task :userAliasService:run
+[INFO] [08/27/2017 12:31:37.793] [main] [akka.remote.Remoting] Starting remoting
+[INFO] [08/27/2017 12:31:37.938] [main] [akka.remote.Remoting] Remoting started; listening on addresses :[akka.tcp://UserAliasServer@127.0.0.1:7000]
+[INFO] [08/27/2017 12:31:37.940] [main] [akka.remote.Remoting] Remoting now listens on addresses: [akka.tcp://UserAliasServer@127.0.0.1:7000]
+>>> Press ENTER to exit <<<
+<===========--> 90% EXECUTING [23s]
+> :userAliasService:run
+
+```
+
+Now let's add the application plugin to the `userService` application. 
+
+#### userService/build.gradle
+```
+apply plugin: 'scala'
+
+apply plugin: 'application'
+
+mainClassName = "com.rick.user.RestServer"
+
+
+repositories {
+    mavenCentral()
+    jcenter()
+}
+
+dependencies {
+
+
+    compile project(':userModel')
+
+    //Added akka http
+    compile "com.typesafe.akka:akka-http_$scalaVersion:$akkaHttpVersion"
+    compile "com.typesafe.akka:akka-stream_$scalaVersion:$akkaVersion"
+    //JSON akka http support
+    compile "com.typesafe.akka:akka-http-spray-json_$scalaVersion:$akkaHttpVersion"
+    //Akka HTTP testing support
+    testCompile "com.typesafe.akka:akka-http-testkit_$scalaVersion:$akkaHttpVersion"
+
+
+    compile "org.scala-lang:scala-library:$scalaVersion"
+    //Added akka remote
+    compile "com.typesafe.akka:akka-remote_$scalaVersion:$akkaVersion"
+    compile "com.typesafe.akka:akka-actor_$scalaVersion:$akkaVersion"
+    compile "com.typesafe.akka:akka-testkit_$scalaVersion:$akkaVersion"
+    testCompile "org.scalatest:scalatest_$scalaVersion:3.0.3"
+}
+
+```
+
+Then let's run it. We will run it a bit differently.
+
+#### Using installDir to run userService from generated script
+```sh
+$ cd userService/
+~/github/akka-ec2-example/userService
+
+$ gradle installDist 
+
+BUILD SUCCESSFUL in 2s
+7 actionable tasks: 2 executed, 5 up-to-date
+~/github/akka-ec2-example/userService
+
+
+$ find . -name "*.jar"
+./build/install/userService/lib/aeron-client-1.2.5.jar
+./build/install/userService/lib/aeron-driver-1.2.5.jar
+./build/install/userService/lib/agrona-0.9.5.jar
+...
+./build/install/userService/lib/spray-json_2.12-1.3.3.jar
+./build/install/userService/lib/ssl-config-core_2.12-0.2.1.jar
+./build/install/userService/lib/userModel.jar
+./build/install/userService/lib/userService.jar
+
+# Run the generated script
+$ build/install/userService/bin/userService
+
+```
+
+
