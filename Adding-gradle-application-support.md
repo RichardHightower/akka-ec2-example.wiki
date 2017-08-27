@@ -8,4 +8,7 @@ The ***gradle application plugin*** (with the gradle distribution plugin) create
 
 The start up script works with Unix (suitable for Linux, Mac OS X etc.) and Windows. The start script that is generated uses `JAVA_OPTS` environment variable to pass JVM specific settings (like system properties) to the application. 
 
+The goal here is to package up the application with its start up script into a docker container. 
+
+We will need to install the gradle application plugin with `apply plugin: 'application'`. Then, specify our main class `mainClassName = "com.rick.user.StartBoot"`. We can also pass JVM args which will get included in our script via `applicationDefaultJvmArgs = ["-Dlogging.file.location=/opt/logging/log4j.xml"]`. 
 
