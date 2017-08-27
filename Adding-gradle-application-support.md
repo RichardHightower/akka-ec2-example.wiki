@@ -46,9 +46,7 @@ To `userAliasService/build.gradle` add `apply plugin: 'application'`. Then, spec
 apply plugin: 'scala'
 apply plugin: 'application'
 
-ext {
-    mainClassName = "com.rick.user.RunServer"
-}
+mainClassName = "com.rick.user.RunServer"
 
 repositories {
     mavenCentral()
