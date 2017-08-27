@@ -378,6 +378,47 @@ akka {
 }
 ```
 
+### Consistent directories and startup script names. 
+
+I'd like the install dir and the script name to be consistent. 
+
+#### Example of consistent naming
+```sh
+~/github/akka-ec2-example/userAliasService
+
+$ gradle clean installDist
+
+## Then to run it
+
+$ ./build/install/app/bin/run.sh
+
+## same in userService
+
+$ cd ../userService/
+$ gradle clean installDist
+$ ./build/install/app/bin/run.sh
+```
+
+To do this I add the following `startScripts.applicationName` and `installDist.destinationDir` to `userService` and `userAliasService` gradle builds. 
+
+#### build.gradle
+```java
+apply plugin: 'application'
+
+mainClassName = "com.rick.user.RestServer"
+
+startScripts {
+    applicationName = 'run.sh'
+}
+installDist {
+    destinationDir = file('build/install/app')
+}
+...
+```
+
+
+
+
 ## Source code for this tutorial
 
 
@@ -391,5 +432,6 @@ akka {
 * [Kyro Akka Serialization problems](https://github.com/romix/akka-kryo-serialization/issues/121)
 * [Kyro Akka Remoting Serialization](https://github.com/romix/akka-kryo-serialization)
 * [Protobuf Akka Serializer](http://doc.akka.io/japi/akka/2.4/akka/remote/serialization/ProtobufSerializer.html)
+* [Changing output dir and script name of gradle application](https://stackoverflow.com/questions/23734101/customize-gradle-script-for-custom-output-folder-and-exe-name)
 
 
