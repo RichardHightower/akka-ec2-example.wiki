@@ -228,6 +228,15 @@ http://localhost:8080/atags
 {"userAlias":"ABC","tags":[]}`
 ```
 
+## Conclusion
+
+We are done with the goal of this one. We have used the gradle application plugin, and now we are ready to start using docker-compose and terraform. 
+
+## A bit of clean up before we move on. 
+
+## Source code for this tutorial
+
+
 ## References
 *[akka onsite training](http://cloudurable.com/akka-training/index.html)
 *[gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
