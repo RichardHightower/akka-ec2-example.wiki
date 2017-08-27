@@ -370,4 +370,8 @@ Use another serializer or disable this warning using the setting 'akka.actor.war
 * [gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
 * [gradle distribution plugin](https://docs.gradle.org/current/userguide/distribution_plugin.html)
 * [Akka remote serialization](http://doc.akka.io/docs/akka/current/scala/serialization.html)
+* [Kyro Akka Serialization problems](https://github.com/RichardHightower/akka-ec2-example/issues/2)
+* [Kyro Akka Serialization problems](https://github.com/romix/akka-kryo-serialization/issues/121)
+* [Kyro Akka Remoting Serialization](https://github.com/romix/akka-kryo-serialization)
+
 
