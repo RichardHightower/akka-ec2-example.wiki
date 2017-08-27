@@ -73,7 +73,7 @@ dependencies {
 
 Now let's look at the new tasks that we have after installing the gradle application plugin by using `gradle tasks`.
 
-#### Looking at new tasks
+#### Looking at new tasks (from ~/github/akka-ec2-example/userAliasService) 
 ```sh
 $ gradle tasks
 
