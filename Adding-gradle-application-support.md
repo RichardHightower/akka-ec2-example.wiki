@@ -360,6 +360,23 @@ We get this message/warning when running the apps.
 [com.rick.user.UserAlias] which is not recommended because of performance implications. 
 Use another serializer or disable this warning using the setting 'akka.actor.warn-about-java-serializer-usage'
 ```
+This looked like an easy fix. I would just pop in Kyro support and I would be off to the races. Except the Kyro support does not seem [to be compatible with this version of Akka](https://github.com/romix/akka-kryo-serialization/issues/121). The other built-in option is to use Protobuf support, but that would then require creating [Protobuf data definition files](http://doc.akka.io/japi/akka/2.4/akka/remote/serialization/ProtobufSerializer.html). I could write my own and use Jackson or Boon but that seems like a lot of work at this point and a bit of a rat hole. Let's put a pin in this one for now. 
+
+I just disabled the warning for now. 
+
+#### Disable serialization warning. 
+```
+user-alias {
+  url = "akka.tcp://UserAliasServer@127.0.0.1:7000/user/userAlias"
+}
+
+akka {
+  actor {
+    warn-about-java-serializer-usage=false
+    provider = remote
+  }
+}
+```
 
 ## Source code for this tutorial
 
