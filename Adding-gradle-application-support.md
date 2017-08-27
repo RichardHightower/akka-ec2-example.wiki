@@ -232,13 +232,127 @@ http://localhost:8080/atags
 
 We are done with the goal of this one. We have used the gradle application plugin, and now we are ready to start using docker-compose and terraform. 
 
-## A bit of clean up before we move on. 
+## A bit of clean up before we move on
+
+Both start up methods for ***userService*** and ***userAliasService*** use the "hit enter when done". I regret this. 
+Let's change those to use a SIGINT (kill -6, CTRL-C) shut down using `sys.addShutdownHook`.
+
+#### Adding sys.addShutdownHook instead of hit enter to end app
+#### ~/github/akka-ec2-example/userService/src/main/scala/com/rick/user/RestServer.scala
+```java
+package com.rick.user
+
+import akka.actor.ActorSystem
+import akka.http.scaladsl.Http
+import akka.http.scaladsl.Http.ServerBinding
+import akka.http.scaladsl.server.Directives._
+import akka.http.scaladsl.server.Route
+import akka.stream.ActorMaterializer
+import akka.util.Timeout
+import com.typesafe.config.ConfigFactory
+
+import scala.concurrent.{ExecutionContextExecutor, Future}
+//Import ask pattern
+import akka.pattern.ask
+
+import scala.concurrent.duration._
+import scala.io.StdIn
+
+//Enable Scala postfix operations
+import akka.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
+import spray.json._
+
+import scala.language.postfixOps
+
+trait JsonSupport extends SprayJsonSupport with DefaultJsonProtocol {
+  implicit val userIdFormat: RootJsonFormat[UserId] = jsonFormat1(UserId)
+  implicit val userAliasFormat: RootJsonFormat[UserAlias] = jsonFormat1(UserAlias)
+  implicit val userResponseFormat: RootJsonFormat[UserResponse] = jsonFormat2(UserResponse)
+}
+
+object RestServer extends JsonSupport with App {
+
+  val config = if (args.length > 0) {
+    ConfigFactory.load(args(0))
+  } else {
+    ConfigFactory.load()
+  }
+
+
+  implicit val system = ActorSystem("user-microservice", config)
+  implicit val materializer = ActorMaterializer()
+
+  //val userAliasActorRef: ActorRef = UserAliasActor(system)
+  val userAliasUrl = config.getConfig("user-alias").getString("url")
+  println(s"connecting to remote server $userAliasUrl")
+  val userAliasActor = system.actorSelection(userAliasUrl)
+  implicit val timeout = Timeout(5 seconds)
+
+
+  // needed for the future flatMap/onComplete in the end
+  implicit val executionContext: ExecutionContextExecutor = system.dispatcher
+
+  val bindingFuture = start()
+
+  println(s"Server online at http://localhost:8080/")
+
+  sys.addShutdownHook({
+    stop(bindingFuture)
+  })
+...
+...
+```
+
+There is a little more work involved because it also shuts down the RestServer (unbinds it) cleanly. 
+
+
+We do the same to `RunServer` of the `userAliasService` microservice. 
+
+#### Adding sys.addShutdownHook to userAliasService
+#### ~/github/akka-ec2-example/userAliasService/src/main/scala/com/rick/user/RunServer.scala
+```scala
+package com.rick.user
+
+import akka.actor.{ActorRef, ActorSystem}
+import akka.stream.ActorMaterializer
+import com.typesafe.config.ConfigFactory
+
+import scala.concurrent.ExecutionContextExecutor
+import scala.io.StdIn
+
+
+object RunServer extends App {
+
+
+  val config = if (args.length > 0) {
+    ConfigFactory.load(args(0))
+  } else {
+    ConfigFactory.load("user-alias-application.conf")
+  }
+
+  implicit val system = ActorSystem("UserAliasServer", config)
+  implicit val materializer = ActorMaterializer()
+
+
+  // needed for the future flatMap/onComplete in the end
+  implicit val executionContext: ExecutionContextExecutor = system.dispatcher
+
+  val userAliasActorRef: ActorRef = UserAliasActor(system)
+
+
+  sys.addShutdownHook({
+    system.terminate()
+  })
+
+}
+```
 
 ## Source code for this tutorial
 
 
 ## References
-*[akka onsite training](http://cloudurable.com/akka-training/index.html)
-*[gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
-*[gradle distribution plugin](https://docs.gradle.org/current/userguide/distribution_plugin.html)
+* [Shutdown hook thread](https://www.scala-lang.org/api/2.12.3/scala/sys/ShutdownHookThread.html)
+* [akka onsite training](http://cloudurable.com/akka-training/index.html)
+* [gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
+* [gradle distribution plugin](https://docs.gradle.org/current/userguide/distribution_plugin.html)
 
