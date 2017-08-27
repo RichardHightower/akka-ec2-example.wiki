@@ -6,8 +6,6 @@ Now we have arrived at setting up docker and docker-compose. But before we do th
 
 The ***gradle application plugin*** (with the gradle distribution plugin) creates an executable JVM application. It packages the application (TAR and/or ZIP). It also includes start up scripts for the application.
 
-
-
-
+The start up script works with Unix (suitable for Linux, Mac OS X etc.) and Windows. The start script that is generated uses `JAVA_OPTS` environment variable to pass JVM specific settings (like system properties) to the application. 
 
 
