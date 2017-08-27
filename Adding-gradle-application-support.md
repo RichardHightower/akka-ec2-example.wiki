@@ -12,7 +12,7 @@ The start up script works with Unix (suitable for Linux, Mac OS X etc.) and Wind
 
 The goal here is to package up the application with its start up script into a docker container. 
 
-We will need to install the gradle application plugin with `apply plugin: 'application'`. Then, specify our main class `mainClassName = "com.rick.user.StartBoot"`. We can also pass JVM args which will get included in our script via `applicationDefaultJvmArgs = ["-Dlogging.file.location=/opt/logging/log4j.xml"]`. 
+We will need to install the gradle application plugin with `apply plugin: 'application'` which will in turn use the distribution gradle plugin. Then, specify our main class `mainClassName = "com.rick.user.StartBoot"`. We can also pass JVM args which will get included in our script via `applicationDefaultJvmArgs = ["-Dlogging.file.location=/opt/logging/log4j.xml"]`. 
 
 ## Adding the gradle application plugin to userAliasService
 
@@ -40,3 +40,65 @@ dependencies {
 Recall that the `scalaVersion` and `akkaVersion` properties were defined in the parent gradle project (~/github/akka-ec2-example/build.gradle)
 
 To `userAliasService/build.gradle` add `apply plugin: 'application'`. Then, specify our main class `mainClassName = "com.rick.user.RunServer"`. Recall that RunServer launches the remote actor. 
+
+#### userAliasService/build.gradle - Adding application plugin
+```java
+apply plugin: 'scala'
+apply plugin: 'application'
+
+ext {
+    mainClassName = "com.rick.user.RunServer"
+}
+
+repositories {
+    mavenCentral()
+    jcenter()
+}
+
+dependencies {
+
+    compile project(':userModel')
+
+    //Added akka remote
+    compile "com.typesafe.akka:akka-remote_$scalaVersion:$akkaVersion"
+
+    compile "org.scala-lang:scala-library:$scalaVersion"
+    compile "com.typesafe.akka:akka-actor_$scalaVersion:$akkaVersion"
+
+    testCompile "com.typesafe.akka:akka-testkit_$scalaVersion:$akkaVersion"
+    testCompile "org.scalatest:scalatest_$scalaVersion:3.0.3"
+}
+
+```
+
+Now let's look at the new tasks that we have after installing the gradle application plugin by using `gradle tasks`.
+
+#### Looking at new tasks
+```sh
+$ gradle tasks
+
+> Task :userAliasService:tasks
+
+------------------------------------------------------------
+All tasks runnable from project :userAliasService
+------------------------------------------------------------
+
+Application tasks
+-----------------
+run - Runs this project as a JVM application
+
+...
+
+Distribution tasks
+------------------
+assembleDist - Assembles the main distributions
+distTar - Bundles the project as a distribution.
+distZip - Bundles the project as a distribution.
+installDist - Installs the project as a distribution as-is.
+
+...
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed
+
+```
+
