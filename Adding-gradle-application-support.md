@@ -362,7 +362,7 @@ Use another serializer or disable this warning using the setting 'akka.actor.war
 ```
 This looked like an easy fix. I would just pop in Kyro support and I would be off to the races. Except the Kyro support does not seem [to be compatible with this version of Akka](https://github.com/romix/akka-kryo-serialization/issues/121). The other built-in option is to use Protobuf support, but that would then require creating [Protobuf data definition files](http://doc.akka.io/japi/akka/2.4/akka/remote/serialization/ProtobufSerializer.html). I could write my own and use Jackson or Boon but that seems like a lot of work at this point and a bit of a rat hole. Let's put a pin in this one for now. 
 
-I just disabled the warning for now. 
+I just disabled the warning for now. Writing a custom serializer or using Protobuf is a bit out of scope of this tutorial. 
 
 #### Disable serialization warning. 
 ```
