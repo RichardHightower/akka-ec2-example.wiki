@@ -243,7 +243,7 @@ Let's change those to use a SIGINT (kill -6, CTRL-C) shut down using `sys.addShu
 
 #### Adding sys.addShutdownHook instead of hit enter to end app
 #### ~/github/akka-ec2-example/userService/src/main/scala/com/rick/user/RestServer.scala
-```java
+```scala
 package com.rick.user
 
 import akka.actor.ActorSystem
