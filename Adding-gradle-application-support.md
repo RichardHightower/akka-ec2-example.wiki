@@ -234,6 +234,10 @@ We are done with the goal of this one. We have used the gradle application plugi
 
 ## A bit of clean up before we move on
 
+Let's clean up our app a bit before dockerizing it or EC2-izing or any izing. 
+
+### Add shutdown hook instead of "Hit enter"
+
 Both start up methods for ***userService*** and ***userAliasService*** use the "hit enter when done". I regret this. 
 Let's change those to use a SIGINT (kill -6, CTRL-C) shut down using `sys.addShutdownHook`.
 
@@ -347,6 +351,16 @@ object RunServer extends App {
 }
 ```
 
+### Fix serialization warning.
+
+We get this message/warning when running the apps. 
+
+```
+[akka.serialization.Serialization(akka://user-microservice)] Using the default Java serializer for class 
+[com.rick.user.UserAlias] which is not recommended because of performance implications. 
+Use another serializer or disable this warning using the setting 'akka.actor.warn-about-java-serializer-usage'
+```
+
 ## Source code for this tutorial
 
 
@@ -355,4 +369,5 @@ object RunServer extends App {
 * [akka onsite training](http://cloudurable.com/akka-training/index.html)
 * [gradle application plugin](https://docs.gradle.org/current/userguide/application_plugin.html) 
 * [gradle distribution plugin](https://docs.gradle.org/current/userguide/distribution_plugin.html)
+* [Akka remote serialization](http://doc.akka.io/docs/akka/current/scala/serialization.html)
 
