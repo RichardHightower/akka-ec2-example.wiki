@@ -195,6 +195,31 @@ $ find . -name "*.jar"
 # Run the generated script
 $ build/install/userService/bin/userService
 
+[INFO] [08/27/2017 12:44:51.369] [main] [akka.remote.Remoting] Starting remoting
+[INFO] [08/27/2017 12:44:56.605] [main] [akka.remote.Remoting] Remoting started; listening on addresses :[akka.tcp://user-microservice@10.0.1.114:2552]
+[INFO] [08/27/2017 12:44:56.606] [main] [akka.remote.Remoting] Remoting now listens on addresses: [akka.tcp://user-microservice@10.0.1.114:2552]
+connecting to remote server akka.tcp://UserAliasServer@127.0.0.1:7000/user/userAlias
+Server online at http://localhost:8080/
+Press RETURN to stop...
+
 ```
 
+Now that both `userService` and `userAliasService` are running, we can use curl to test them. 
+
+## Testing server
+
+#### Send userId
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userId":"1234"}' \
+http://localhost:8080/tags
+```
+#### Send userAlias
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userAlias":"ABC"}' \
+http://localhost:8080/atags
+```
+#### Output
+```javascript
+{"userAlias":"ABC","tags":[]}`
+```
 
