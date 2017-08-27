@@ -390,5 +390,6 @@ akka {
 * [Kyro Akka Serialization problems](https://github.com/RichardHightower/akka-ec2-example/issues/2)
 * [Kyro Akka Serialization problems](https://github.com/romix/akka-kryo-serialization/issues/121)
 * [Kyro Akka Remoting Serialization](https://github.com/romix/akka-kryo-serialization)
+* [Protobuf Akka Serializer](http://doc.akka.io/japi/akka/2.4/akka/remote/serialization/ProtobufSerializer.html)
 
 
