@@ -80,7 +80,9 @@ We do similar with `bind-rest` to determine where to bind the `RestServer`'s HTT
 ## Change userAliasService user-alias-application.conf
 Change `userAliasService/src/main/resources/user-alias-application.conf` to use env variable we set in the Dockerfile.
 
-#### userAliasService/src/main/resources/user-alias-application.conf```conf
+#### userAliasService/src/main/resources/user-alias-application.conf
+
+```conf
 akka {
   actor {
     warn-about-java-serializer-usage=false
