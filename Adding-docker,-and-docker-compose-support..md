@@ -1,0 +1,26 @@
+[Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
+______
+
+In the Last tutorial, we [added ***gradle application support***](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices). This time we are going to add ***docker*** and ***docker-compose***. We will need to make some changes to the way we [load config](https://github.com/typesafehub/config#optional-system-or-env-variable-overrides). 
+
+We will do the following in this tutorial:
+
+* Create a [Dockerfile](https://docs.docker.com/engine/reference/builder/) for userService
+* Create a Dockerfile for userAliaService
+* Change `userService/src/main/resources/application.conf` to use env variables we set in the Dockerfile
+* Change `userAliasService/src/main/resources/user-alias-application.conf` to use env variable we set in the Dockerfile
+* Modify `userService/src/main/scala/com/rick/user/RestServer.scala` to load host and port to userAliaService remote actor from the config file. 
+
+
+
+## Source code 
+* [PR](https://github.com/RichardHightower/akka-ec2-example/pull/5)
+* [Branch](https://github.com/RichardHightower/akka-ec2-example/tree/docker-compose)
+
+
+## References
+* [Docker Compose](https://docs.docker.com/compose/gettingstarted/)
+* [Akka config](http://doc.akka.io/docs/akka/snapshot/scala/general/configuration.html)
+* [Resolve Config Variables in Scala Config](https://stackoverflow.com/questions/43086926/how-to-read-environment-variables-in-typesafe-config-in-scala)
+* [Dockerfile reference](https://docs.docker.com/engine/reference/builder/)
+* [Typesafe Config documentation](https://github.com/typesafehub/config#optional-system-or-env-variable-overrides)
