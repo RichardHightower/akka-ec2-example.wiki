@@ -7,3 +7,4 @@ This is a tutorial series about setting up Akka with gradle, docker-compose, ter
 1. [Calling our Actor from Akka HTTP](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-HTTP)
 1. [Adding Akka Remoting](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-Akka-Remoting)
 1. [Adding gradle application plugin](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices)
+1. [Adding docker compose support to our Akka Microservice tutorial](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-docker,-and-docker-compose-support-for-our-Akka-microservice-example)
