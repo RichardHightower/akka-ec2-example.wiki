@@ -1,7 +1,7 @@
 [Akka AWS EC2 Home](https://github.com/RichardHightower/akka-ec2-example/wiki)
 ______
 
-In the Last tutorial, we [added ***gradle application support***](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices). This time we are going to add ***docker*** and ***docker-compose***. We will need to make some changes to the way we [load config](https://github.com/typesafehub/config#optional-system-or-env-variable-overrides).
+In the last tutorial, we [added ***gradle application support***](https://github.com/RichardHightower/akka-ec2-example/wiki/Adding-gradle-application-support-for-our-Akka-microservices). This time we are going to add ***docker*** and ***docker-compose***. We will need to make some changes to the way we [load config](https://github.com/typesafehub/config#optional-system-or-env-variable-overrides).
 
 We will do the following in this tutorial:
 
