@@ -186,6 +186,30 @@ docker-compose up
 ```
 Check the references for more information on config files (Typesafe config), docker and docker-compose.
 
+## Testing server
+
+Bring up our servers in docker
+```sh
+$ docker-compose up
+```
+
+#### Send userId
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userId":"1234"}' \
+http://localhost:8080/tags
+```
+#### Send userAlias
+```sh
+curl -v -H "Content-Type: application/json" -X POST -d '{"userAlias":"ABC"}' \
+http://localhost:8080/atags
+```
+#### Output
+```javascript
+{"userAlias":"ABC","tags":[]}`
+```
+
+Next up, AWS and Terraform. 
+
 ## Source code
 
 The source code for this tutorial is here: 
