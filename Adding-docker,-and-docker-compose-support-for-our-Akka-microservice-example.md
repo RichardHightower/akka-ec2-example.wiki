@@ -220,6 +220,7 @@ The source code for this tutorial is here:
 ## References
 * [Docker Compose](https://docs.docker.com/compose/gettingstarted/)
 * [Akka config](http://doc.akka.io/docs/akka/snapshot/scala/general/configuration.html)
+* [Akka instructor led training](http://cloudurable.com/akka-training/index.html)
 * [Resolve Config Variables in Scala Config](https://stackoverflow.com/questions/43086926/how-to-read-environment-variables-in-typesafe-config-in-scala)
 * [Dockerfile reference](https://docs.docker.com/engine/reference/builder/)
 * [Typesafe Config documentation](https://github.com/typesafehub/config#optional-system-or-env-variable-overrides)
